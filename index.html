@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Product Concept Builder - Module X</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Page 1: Welcome -->
+    <section id="page-1" class="page active">
+        <div class="page-container">
+            <div class="content-card">
+                <div class="text-center">
+                    <h1 class="heading-1 mb-4">Turn your expertise into a product plan</h1>
+                    <p class="paragraph-lg mb-8">Answer 4 questions. Get a product concept you can build today.</p>
+
+                    <div class="flex items-center justify-center gap-2 mb-8">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-slate-500">
+                            <path d="M8 14.6667C11.6819 14.6667 14.6667 11.6819 14.6667 8C14.6667 4.3181 11.6819 1.33334 8 1.33334C4.3181 1.33334 1.33334 4.3181 1.33334 8C1.33334 11.6819 4.3181 14.6667 8 14.6667Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M8 4V8L10.6667 9.33333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span class="paragraph-small text-slate-600">~5 minutes</span>
+                    </div>
+
+                    <button onclick="navigateToPage(2)" class="btn-primary">Start</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 2: Your Expertise -->
+    <section id="page-2" class="page">
+        <div class="page-container">
+            <div class="content-card">
+                <div class="step-indicator mb-6">Step 1 of 4</div>
+
+                <h2 class="heading-2 mb-6">What do you help people with?</h2>
+
+                <div class="form-field mb-6">
+                    <input
+                        type="text"
+                        id="expertise-input"
+                        class="text-input"
+                        placeholder="e.g., Instagram growth for small businesses"
+                        value="Instagram growth for small businesses"
+                    >
+                </div>
+
+                <div class="form-field mb-8">
+                    <label class="paragraph-small-semibold mb-2 block text-slate-700">Paste a link to your most popular content (optional)</label>
+                    <input
+                        type="url"
+                        class="text-input"
+                        placeholder="https://youtube.com/..."
+                    >
+                </div>
+
+                <div class="button-group">
+                    <button onclick="navigateToPage(1)" class="btn-ghost">Back</button>
+                    <button onclick="navigateToPage(3)" class="btn-primary">Next</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 3: Audience Signals -->
+    <section id="page-3" class="page">
+        <div class="page-container">
+            <div class="content-card">
+                <div class="step-indicator mb-6">Step 2 of 4</div>
+
+                <h2 class="heading-2 mb-6">What do people ask you most?</h2>
+
+                <div class="space-y-4 mb-6">
+                    <div class="form-field">
+                        <label class="paragraph-small-semibold mb-2 block text-slate-700">Question 1</label>
+                        <input
+                            type="text"
+                            class="text-input"
+                            placeholder="What question comes up most often?"
+                            value="How do I set up my Instagram for business?"
+                        >
+                    </div>
+
+                    <div class="form-field">
+                        <label class="paragraph-small-semibold mb-2 block text-slate-700">Question 2</label>
+                        <input
+                            type="text"
+                            class="text-input"
+                            placeholder="What else do they struggle with?"
+                            value="What should I post to get followers?"
+                        >
+                    </div>
+
+                    <div class="form-field">
+                        <label class="paragraph-small-semibold mb-2 block text-slate-700">Question 3</label>
+                        <input
+                            type="text"
+                            class="text-input"
+                            placeholder="Another common question?"
+                            value="How do people find me on Instagram?"
+                        >
+                    </div>
+                </div>
+
+                <button class="btn-ghost mb-8">+ Add more</button>
+
+                <p class="paragraph-small text-slate-600 mb-8">These questions help us understand what your audience needs most.</p>
+
+                <div class="button-group">
+                    <button onclick="navigateToPage(2)" class="btn-ghost">Back</button>
+                    <button onclick="navigateToPage(4)" class="btn-primary">Next</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 4: Expertise Depth -->
+    <section id="page-4" class="page">
+        <div class="page-container">
+            <div class="content-card">
+                <div class="step-indicator mb-6">Step 3 of 4</div>
+
+                <h2 class="heading-2 mb-6">How much could you teach someone about this?</h2>
+
+                <div class="space-y-4 mb-8">
+                    <div class="selectable-card" data-option="quick">
+                        <div class="selectable-card-header">
+                            <span class="paragraph-semibold">A quick walkthrough</span>
+                        </div>
+                        <p class="paragraph-small text-slate-600">I could explain the essentials in under 30 minutes</p>
+                    </div>
+
+                    <div class="selectable-card selected" data-option="deep">
+                        <div class="selectable-card-header">
+                            <span class="paragraph-semibold">A deep dive</span>
+                        </div>
+                        <p class="paragraph-small text-slate-600">I could teach a structured session in 1-3 hours</p>
+                    </div>
+
+                    <div class="selectable-card" data-option="complete">
+                        <div class="selectable-card-header">
+                            <span class="paragraph-semibold">A complete system</span>
+                        </div>
+                        <p class="paragraph-small text-slate-600">I could run a full workshop over multiple sessions</p>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button onclick="navigateToPage(3)" class="btn-ghost">Back</button>
+                    <button onclick="navigateToPage(5)" class="btn-primary">Next</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 5: Audience Level -->
+    <section id="page-5" class="page">
+        <div class="page-container">
+            <div class="content-card">
+                <div class="step-indicator mb-6">Step 4 of 4</div>
+
+                <h2 class="heading-2 mb-6">Where is your audience on this topic?</h2>
+
+                <div class="space-y-4 mb-8">
+                    <div class="selectable-card selected" data-option="scratch">
+                        <div class="selectable-card-header">
+                            <span class="paragraph-semibold">Starting from scratch</span>
+                        </div>
+                        <p class="paragraph-small text-slate-600">They're new to this and need the fundamentals</p>
+                    </div>
+
+                    <div class="selectable-card" data-option="basics">
+                        <div class="selectable-card-header">
+                            <span class="paragraph-semibold">Know the basics</span>
+                        </div>
+                        <p class="paragraph-small text-slate-600">They understand the fundamentals but need more depth</p>
+                    </div>
+
+                    <div class="selectable-card" data-option="doing">
+                        <div class="selectable-card-header">
+                            <span class="paragraph-semibold">Already doing it</span>
+                        </div>
+                        <p class="paragraph-small text-slate-600">They have experience and want advanced strategies</p>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button onclick="navigateToPage(4)" class="btn-ghost">Back</button>
+                    <button onclick="navigateToPage(6)" class="btn-primary">Generate My Product Concept</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 6: Processing -->
+    <section id="page-6" class="page">
+        <div class="page-container">
+            <div class="content-card text-center">
+                <div class="loading-spinner mb-6"></div>
+
+                <div id="processing-status" class="paragraph-lg-semibold mb-4" style="color: #334155;">
+                    Analyzing your expertise area...
+                </div>
+
+                <div style="width: 100%; background: #e9e9e7; border-radius: 9999px; height: 8px; margin-bottom: 16px;">
+                    <div id="progress-bar" style="width: 0%; background: #0d9488; height: 8px; border-radius: 9999px; transition: width 0.4s ease;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 7: Product Concept Document -->
+    <section id="page-7" class="page">
+        <div class="page-container-full">
+            <div class="content-card-wide">
+                <!-- Header -->
+                <div class="mb-8 pb-6 border-b border-slate-200">
+                    <h1 class="heading-2">Your Product Concept</h1>
+                </div>
+
+                <!-- Document sections -->
+                <div id="concept-sections" class="space-y-6">
+                    <!-- A: Recommended Format -->
+                    <div class="concept-section" data-field="format">
+                        <div class="flex items-start gap-3 mb-4">
+                            <span class="badge-teal">Recommended</span>
+                            <h3 class="heading-3">Mini-Course</h3>
+                        </div>
+                        <p class="paragraph">Based on your expertise depth and audience level, a mini-course is the ideal format. It provides enough structure for beginners without overwhelming them, and can be completed in a focused learning session. This format has high perceived value while being achievable to create.</p>
+                    </div>
+
+                    <!-- B: Suggested Title -->
+                    <div class="concept-section" data-field="title">
+                        <h3 class="heading-4 mb-3">Suggested Product Title</h3>
+                        <p class="paragraph-lg-semibold text-teal-700">Instagram Business Kickstart: From Setup to Your First Followers</p>
+                    </div>
+
+                    <!-- C: What's Included -->
+                    <div class="concept-section" data-field="included">
+                        <h3 class="heading-4 mb-4">What's Included</h3>
+                        <div class="overflow-x-auto">
+                            <table class="concept-table">
+                                <thead>
+                                    <tr>
+                                        <th>Section</th>
+                                        <th>What It Covers</th>
+                                        <th>Based On</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="paragraph-small-semibold">Lesson 1: Business Profile Setup</td>
+                                        <td class="paragraph-small">Converting to business account, choosing category, completing profile sections</td>
+                                        <td class="paragraph-small text-slate-600">"How do I set up..."</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="paragraph-small-semibold">Lesson 2: Profile Optimization</td>
+                                        <td class="paragraph-small">Bio writing, link strategy, highlights setup, profile photo guidelines</td>
+                                        <td class="paragraph-small text-slate-600">"How do people find me..."</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="paragraph-small-semibold">Lesson 3: Content Strategy Basics</td>
+                                        <td class="paragraph-small">Content pillars, post types that work, posting frequency fundamentals</td>
+                                        <td class="paragraph-small text-slate-600">"What should I post..."</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="paragraph-small-semibold">Lesson 4: Your First 30 Days</td>
+                                        <td class="paragraph-small">Simple content calendar, engagement tactics, hashtag basics</td>
+                                        <td class="paragraph-small text-slate-600">"...to get followers"</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="paragraph-small-semibold">Lesson 5: Simple Growth Tactics</td>
+                                        <td class="paragraph-small">Community engagement, collaborations, measuring what works</td>
+                                        <td class="paragraph-small text-slate-600">Foundational growth</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- D: What's NOT Included -->
+                    <div class="concept-section" data-field="excluded">
+                        <h3 class="heading-4 mb-3">What's NOT Included</h3>
+                        <p class="paragraph mb-3">Clear boundaries help position your product and set expectations:</p>
+                        <ul class="boundary-list">
+                            <li>Advanced Instagram ads or paid promotion strategies</li>
+                            <li>Reels editing or video production techniques</li>
+                            <li>Complex analytics and reporting tools</li>
+                            <li>Influencer outreach or partnership negotiation</li>
+                            <li>E-commerce integration or Instagram Shopping setup</li>
+                        </ul>
+                    </div>
+
+                    <!-- E: The Deliverable -->
+                    <div class="concept-section" data-field="deliverable">
+                        <h3 class="heading-4 mb-4">The Deliverable</h3>
+                        <div class="grid grid-cols-3 gap-4">
+                            <div class="deliverable-card">
+                                <div class="paragraph-small-semibold text-slate-700 mb-1">Format</div>
+                                <div class="paragraph">5 video lessons (10-15 min each)</div>
+                            </div>
+                            <div class="deliverable-card">
+                                <div class="paragraph-small-semibold text-slate-700 mb-1">Worksheets</div>
+                                <div class="paragraph">PDF templates for each lesson</div>
+                            </div>
+                            <div class="deliverable-card">
+                                <div class="paragraph-small-semibold text-slate-700 mb-1">Estimated Creation</div>
+                                <div class="paragraph">2-3 weeks, part-time</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- F: Suggested Price Range -->
+                    <div class="concept-section" data-field="price">
+                        <h3 class="heading-4 mb-3">Suggested Price Range</h3>
+                        <div class="flex items-baseline gap-2 mb-3">
+                            <span style="font-size: 36px; font-weight: 600; color: #0f766e;">$29-49</span>
+                            <span class="paragraph text-slate-600">one-time payment</span>
+                        </div>
+                        <p class="paragraph text-slate-600">This price range balances affordability for beginners with the value of structured learning. Mini-courses at this price point typically convert well for audiences starting from scratch.</p>
+                    </div>
+                </div>
+
+                <!-- Actions area (bottom) -->
+                <div id="actions-area" class="actions-area">
+                    <div id="actions-default" class="actions-group">
+                        <button class="btn-ghost" onclick="showManualEdit()">Manually edit</button>
+                        <button class="btn-secondary" onclick="showAIChat()">Edit by AI</button>
+                        <button class="btn-primary" onclick="alert('This would start the validation workflow.')">Validate this concept</button>
+                    </div>
+                </div>
+
+                <!-- AI Chat (hidden by default) -->
+                <div id="ai-chat-section" class="chat-section" style="display: none;">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="paragraph-semibold">Edit by AI</h4>
+                        <button class="btn-close" onclick="hideAIChat()">Close</button>
+                    </div>
+
+                    <div class="chat-messages mb-4">
+                        <div class="chat-message assistant">
+                            <p class="paragraph-small">I've created your product concept. What would you like to adjust?</p>
+                        </div>
+                        <div class="chat-message user">
+                            <p class="paragraph-small">What if I changed this to an ebook instead?</p>
+                        </div>
+                        <div class="chat-message assistant">
+                            <p class="paragraph-small">An ebook would work, but video mini-courses have higher perceived value ($29-49 vs $9-19) and better completion rates for visual skills like Instagram. Want me to regenerate as an ebook anyway?</p>
+                        </div>
+                    </div>
+
+                    <div class="suggested-prompts mb-4">
+                        <button class="prompt-chip">Change format to ebook</button>
+                        <button class="prompt-chip">Add more modules</button>
+                        <button class="prompt-chip">Adjust pricing higher</button>
+                    </div>
+
+                    <div class="chat-input-container">
+                        <input type="text" class="chat-input" placeholder="Ask AI to adjust your concept...">
+                        <button class="btn-primary">Send</button>
+                    </div>
+                </div>
+
+                <!-- Manual Edit notice (hidden by default) -->
+                <div id="manual-edit-section" class="manual-edit-section" style="display: none;">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="paragraph-semibold">Editing mode</h4>
+                        <button class="btn-close" onclick="hideManualEdit()">Done editing</button>
+                    </div>
+                    <p class="paragraph-small text-slate-600">Click on any section above to edit it directly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    /* ===================================
+       AI Product Concept Builder - JS
+       =================================== */
+
+    // Page Navigation
+    function navigateToPage(pageNumber) {
+        var pages = document.querySelectorAll('.page');
+        pages.forEach(function(page) { page.classList.remove('active'); });
+
+        var targetPage = document.getElementById('page-' + pageNumber);
+        if (targetPage) {
+            targetPage.classList.add('active');
+            window.scrollTo(0, 0);
+
+            if (pageNumber === 6) {
+                startProcessing();
+            }
+        }
+    }
+
+    // Processing Animation — 3 seconds total
+    var processingTimer = null;
+    function startProcessing() {
+        if (processingTimer) { clearInterval(processingTimer); processingTimer = null; }
+
+        var msgs = [
+            "Analyzing your expertise area...",
+            "Mapping audience questions to product structure...",
+            "Selecting the best format...",
+            "Building your product concept..."
+        ];
+        var step = 0;
+        var el = document.getElementById('processing-status');
+        var bar = document.getElementById('progress-bar');
+        bar.style.width = '0%';
+
+        function tick() {
+            if (step < msgs.length) {
+                el.textContent = msgs[step];
+                bar.style.width = ((step + 1) / msgs.length * 100) + '%';
+                step++;
+            } else {
+                clearInterval(processingTimer);
+                processingTimer = null;
+                navigateToPage(7);
+            }
+        }
+
+        tick();
+        processingTimer = setInterval(tick, 750);
+    }
+
+    // ===== Page 7: Show/Hide AI Chat =====
+    function showAIChat() {
+        document.getElementById('actions-default').style.display = 'none';
+        document.getElementById('ai-chat-section').style.display = 'block';
+        document.getElementById('ai-chat-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function hideAIChat() {
+        document.getElementById('ai-chat-section').style.display = 'none';
+        document.getElementById('actions-default').style.display = 'flex';
+    }
+
+    // ===== Page 7: Show/Hide Manual Edit =====
+    function showManualEdit() {
+        document.getElementById('actions-default').style.display = 'none';
+        document.getElementById('manual-edit-section').style.display = 'block';
+
+        // Make concept sections editable
+        var sections = document.querySelectorAll('#concept-sections .concept-section');
+        sections.forEach(function(section) {
+            section.classList.add('editable');
+            section.addEventListener('click', handleSectionClick);
+        });
+    }
+
+    function hideManualEdit() {
+        document.getElementById('manual-edit-section').style.display = 'none';
+        document.getElementById('actions-default').style.display = 'flex';
+
+        // Remove editable state
+        var sections = document.querySelectorAll('#concept-sections .concept-section');
+        sections.forEach(function(section) {
+            section.classList.remove('editable', 'editing');
+            section.removeEventListener('click', handleSectionClick);
+            // Remove any edit overlays
+            var overlay = section.querySelector('.edit-overlay');
+            if (overlay) overlay.remove();
+        });
+    }
+
+    function handleSectionClick(e) {
+        var section = e.currentTarget;
+
+        // If already editing this one, ignore
+        if (section.classList.contains('editing')) return;
+
+        // Close any other editing section
+        var openSection = document.querySelector('.concept-section.editing');
+        if (openSection) {
+            openSection.classList.remove('editing');
+            var oldOverlay = openSection.querySelector('.edit-overlay');
+            if (oldOverlay) oldOverlay.remove();
+        }
+
+        // Open this section for editing
+        section.classList.add('editing');
+
+        // Create a simple edit overlay with a textarea
+        var overlay = document.createElement('div');
+        overlay.className = 'edit-overlay';
+
+        // Get the text content of the section (skip heading)
+        var contentEl = section.querySelector('p, .concept-table, .boundary-list, .grid');
+        var currentText = contentEl ? contentEl.textContent.trim() : '';
+
+        overlay.innerHTML =
+            '<textarea class="text-input" style="height: 100px; resize: vertical; width: 100%;">' + currentText + '</textarea>' +
+            '<div style="margin-top: 12px; display: flex; gap: 8px;">' +
+                '<button class="btn-primary" onclick="saveFieldEdit(this)">Save</button>' +
+                '<button class="btn-ghost" onclick="cancelFieldEdit(this)">Cancel</button>' +
+            '</div>';
+
+        section.appendChild(overlay);
+
+        // Stop propagation so clicking inside overlay doesn't re-trigger
+        overlay.addEventListener('click', function(ev) { ev.stopPropagation(); });
+    }
+
+    function saveFieldEdit(btn) {
+        var section = btn.closest('.concept-section');
+        section.classList.remove('editing');
+        var overlay = section.querySelector('.edit-overlay');
+        // In a real app, we'd update the content here
+        if (overlay) overlay.remove();
+    }
+
+    function cancelFieldEdit(btn) {
+        var section = btn.closest('.concept-section');
+        section.classList.remove('editing');
+        var overlay = section.querySelector('.edit-overlay');
+        if (overlay) overlay.remove();
+    }
+
+    // ===== Selectable Cards =====
+    document.addEventListener('DOMContentLoaded', function() {
+        var cards = document.querySelectorAll('.selectable-card');
+        cards.forEach(function(card) {
+            card.addEventListener('click', function() {
+                var parentPage = this.closest('.page');
+                if (!parentPage) return;
+                parentPage.querySelectorAll('.selectable-card').forEach(function(s) {
+                    s.classList.remove('selected');
+                });
+                this.classList.add('selected');
+            });
+        });
+
+        // Chat input — enter key
+        var chatInput = document.querySelector('.chat-input');
+        if (chatInput) {
+            chatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') sendChatMessage();
+            });
+        }
+
+        // Suggested prompt chips
+        document.querySelectorAll('.prompt-chip').forEach(function(chip) {
+            chip.addEventListener('click', function() {
+                var ci = document.querySelector('.chat-input');
+                if (ci) { ci.value = this.textContent; ci.focus(); }
+            });
+        });
+    });
+
+    // Chat (simulated)
+    function sendChatMessage() {
+        var ci = document.querySelector('.chat-input');
+        if (!ci || !ci.value.trim()) return;
+        var msg = ci.value.trim();
+        var mc = document.querySelector('.chat-messages');
+
+        var um = document.createElement('div');
+        um.className = 'chat-message user';
+        um.innerHTML = '<p class="paragraph-small">' + msg + '</p>';
+        mc.appendChild(um);
+        ci.value = '';
+
+        setTimeout(function() {
+            var am = document.createElement('div');
+            am.className = 'chat-message assistant';
+            am.innerHTML = '<p class="paragraph-small">I can help you adjust that. Let me update your product concept...</p>';
+            mc.appendChild(am);
+            mc.scrollTop = mc.scrollHeight;
+        }, 1000);
+
+        mc.scrollTop = mc.scrollHeight;
+    }
+    </script>
+</body>
+</html>
